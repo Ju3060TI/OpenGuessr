@@ -406,7 +406,6 @@
 		flex-direction: column;
 		background: linear-gradient(var(--box-color), transparent 50%);
 		padding: var(--layout-margin);
-		padding-bottom: var(--box-margin);
 		box-shadow: var(--box-shadow-top);
 		border-radius: var(--layout-margin);
 		max-width: 100%;
@@ -473,7 +472,7 @@
 		}
 
 		.group-party-buttons:not(:last-child) {
-			margin-bottom: var(--box-margin);
+			margin-bottom: var(--content-margin);
 		}
 
 		.group-party-content-container {
