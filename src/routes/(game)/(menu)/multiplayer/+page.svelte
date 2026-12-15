@@ -31,8 +31,6 @@
 	import { loadInitialHasNew } from "$lib/logic/headlessChatLogic";
 	import { historyForUserId } from "$lib/stores/context-specific/divisionMatchHistoryStore";
 	import { apiUrl } from "$lib/stores/context-specific/apiConfigStore";
-	import SpotrPromotion from "$lib/components/SpotrPromotion.svelte";
-	import { externalLinksDisabled } from "$lib/stores/context-specific/platformSettingsStore";
 
 	let friendsRefreshInterval;
 	let matchmakingPlayerAmount = $state(0);
@@ -187,10 +185,6 @@
 			</div>
 		</div>
 	</div>
-	<!-- Spotr promotion -->
-	{#if !$externalLinksDisabled}
-		<SpotrPromotion />
-	{/if}
 	<div class="header-container header-margin-top">
 		<h2 class="header">Tournaments</h2>
 	</div>
@@ -412,11 +406,11 @@
 		flex-direction: column;
 		background: linear-gradient(var(--box-color), transparent 50%);
 		padding: var(--layout-margin);
+		padding-bottom: var(--box-margin);
 		box-shadow: var(--box-shadow-top);
 		border-radius: var(--layout-margin);
 		max-width: 100%;
 		position: relative;
-		margin-bottom: calc(-1 * var(--content-margin));
 	}
 
 	.group-party-content-container {
@@ -479,7 +473,7 @@
 		}
 
 		.group-party-buttons:not(:last-child) {
-			margin-bottom: var(--content-margin);
+			margin-bottom: var(--box-margin);
 		}
 
 		.group-party-content-container {
