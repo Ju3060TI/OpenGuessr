@@ -33,7 +33,7 @@
 		Company information: Refer to <a href="https://paulplay.studio/company-information" target="_blank">this page</a>.
 	</p>
 	<p>
-		Terms of use: Refer to <a href="https://paulplay.studio/terms-of-use" target="_blank">this page</a>.
+		Terms of Use: Refer to <a href="https://paulplay.studio/terms-of-use" target="_blank">this page</a>.
 	</p>
 	<p>
 		EULA: Refer to <a href="https://paulplay.studio/eula" target="_blank">this page</a>.
@@ -52,7 +52,7 @@
 	<br />
 	<br />
 
-	<h1>Privacy policy</h1>
+	<h1>Privacy Policy</h1>
 	<p>
 		This service is provided by PaulPlay at no cost and is intended for use as is. By using this Service, you agree to
 		the collection and use of information as described.
@@ -63,7 +63,7 @@
 	<p>
 		We use Google Maps for displaying interactive panoramas. Please refer to their <a
 			href="https://policies.google.com/privacy"
-			target="_blank">privacy policy</a
+			target="_blank">Privacy Policy</a
 		>.
 	</p>
 	<br />
@@ -88,7 +88,7 @@
 	<br />
 	<p>
 		We use Stripe for processing payments. Please refer to their <a href="https://stripe.com/privacy" target="_blank"
-			>privacy policy</a
+			>Privacy Policy</a
 		>.
 	</p>
 	<br />
