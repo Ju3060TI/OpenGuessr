@@ -33,7 +33,7 @@
 	import { idToMapName } from "$lib/utils/idToMapName";
 	import { browser } from "$app/environment";
 	import { onMount } from "svelte";
-	import { tutorialStep } from "$lib/stores/context-specific/tutorialStore";
+	import { tutorial, tutorialStep } from "$lib/stores/context-specific/tutorialStore";
 	import Tutorial, { checkTutorialStart } from "./Tutorial.svelte";
 	import GuessyBotInvite from "./DiscordBotInvite.svelte";
 	import { innerWidth } from "svelte/reactivity/window";
@@ -78,6 +78,12 @@
 		return { ...config, css: (t, u) => `${config.css(t, u)}; transform-origin: ${origin}` };
 	}
 </script>
+
+<!-- Keep images loaded during tutorial to avoid pop-in -->
+{#if $tutorial || $tutorialStep > 0}
+	<img src="/img/icon_3d.png" alt="" hidden />
+	<img src="/img/red_smoke.png" alt="" hidden />
+{/if}
 
 {#if $mainMenu || $tutorialStep > 0}
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
