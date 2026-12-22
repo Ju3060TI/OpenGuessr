@@ -3,14 +3,12 @@
 
 	function openConsentManager() {
 		try {
-			if (!window.__tcfapi) throw new Error("Not loaded!");
-			window.__tcfapi("displayConsentUi", 2, function (result) {
-				console.log("Consent UI triggered:", result);
-			});
+			if (typeof window.googlefc?.showRevocationMessage !== "function") throw new Error("Not loaded!");
+			window.googlefc.showRevocationMessage();
 		} catch (error) {
-			console.error("TCF API error:", error);
+			console.error("Consent manager error:", error);
 			showErrorPopup(
-				"TCF unavailable",
+				"Consent error",
 				"The consent management system is not loaded. This is normal when ads are disabled, in which case no data for advertising purposes is collected.",
 			);
 		}
