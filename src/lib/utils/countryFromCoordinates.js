@@ -33,6 +33,11 @@ function pointInPolygon(point, polygon) {
     return inside;
 }
 
+// Inside the outer ring, but not inside a hole (e.g. Lesotho within South Africa)
+function pointInRings(point, [outer, ...holes]) {
+    return pointInPolygon(point, outer) && !holes.some((hole) => pointInPolygon(point, hole));
+}
+
 // Get country from coordinates with nearest neighbor fallback
 export async function getCountryFromCoords(lat, lon) {
     if (!countriesGeo) await loadWorldData();
@@ -48,13 +53,13 @@ export async function getCountryFromCoords(lat, lon) {
         const { type, coordinates } = country.geometry;
 
         if (type === 'Polygon') {
-            if (pointInPolygon(point, coordinates[0])) {
+            if (pointInRings(point, coordinates)) {
                 return country.properties.name;
             }
         }
         else if (type === 'MultiPolygon') {
             for (const polygon of coordinates) {
-                if (pointInPolygon(point, polygon[0])) {
+                if (pointInRings(point, polygon)) {
                     return country.properties.name;
                 }
             }
