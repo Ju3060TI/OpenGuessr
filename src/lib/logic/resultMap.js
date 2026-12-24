@@ -6,7 +6,7 @@ import { resultScreenEnabled } from "$lib/stores/context-specific/resultScreenSt
 import { wrapBackLon } from "$lib/logic/miniMap";
 import { get } from "svelte/store";
 
-export async function loadResultMap(guessLat, guessLon, correctLat, correctLon) {
+export async function loadResultMap(guessLat, guessLon, correctLat, correctLon, hasGuess = true) {
     if (!get(map)) {
         console.error("Map not properly initialized - exiting result map load function.");
         return;
@@ -30,7 +30,7 @@ export async function loadResultMap(guessLat, guessLon, correctLat, correctLon) 
     let bounds = null; // Boundaries adjusted to guess and correct location
 
     // Add player marker and polyline
-    if (!get(countryGuessr)) {
+    if (!get(countryGuessr) && hasGuess) {
         const guessLatLng = new L.LatLng(guessLat, wrapBackLon(guessLon));
         bounds = new L.LatLngBounds([correctLatLng, guessLatLng]);
 
@@ -55,6 +55,7 @@ export async function loadResultMap(guessLat, guessLon, correctLat, correctLon) 
         get(socket)?.storage?.guesses?.forEach(element => {
             // If this is the local one by this player, skip
             if (element.clientId === get(socket)?.id) return;
+            if (element.lat === 0 && element.lon === 0) return; // Server placeholder for players without a guess
 
             const lat = element.lat;
             const lon = wrapBackLon(element.lon);
@@ -93,7 +94,7 @@ export async function loadResultMap(guessLat, guessLon, correctLat, correctLon) 
     });
 
     // Set initial view and start fly animation
-    if (!get(countryGuessr)) {
+    if (!get(countryGuessr) && hasGuess) {
         // Normal: Start zoomed in on player's guess
         const boundsZoom = get(map).getBoundsZoom(bounds, false);
         const startZoom = Math.min(boundsZoom + 1.5, 16);
