@@ -28,7 +28,10 @@ async function streakCalculation() {
     streakCountText.set("-");
     streakMultiplierText.set("...");
 
-    if (await getCountryFromCoords(get(guessLat), get(guessLon)) == await getCountryFromCoords(get(currentLocationLatitude), get(currentLocationLongitude))) {
+    const guessCountry = await getCountryFromCoords(get(guessLat), get(guessLon));
+    const correctCountry = await getCountryFromCoords(get(currentLocationLatitude), get(currentLocationLongitude));
+
+    if (guessCountry !== "Unknown" && guessCountry === correctCountry) {
         streak++;
     } else {
         if (streak >= 2) showResultScreenSlideup("Streak lost", `Your country streak of ${streak} ended.`);
