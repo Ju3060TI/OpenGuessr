@@ -50,9 +50,12 @@ async function getCoordinatesFromServer() {
                 const data = await response.json();
                 if (data.error) errorMessage = data.error;
             } catch { }
-            showConfirmPopup("Reset map?", "Your selected map was potentially removed or renamed.", () => {
-                changeMap(get(defaultMap), true);
-            });
+            // The server reports a missing map as status 500 with "Map not found!"
+            if (/map not found/i.test(errorMessage)) {
+                showConfirmPopup("Reset map?", "Your selected map was potentially removed or renamed.", () => {
+                    changeMap(get(defaultMap), true);
+                });
+            } else showErrorPopup("Failed to load locations", "The server could not send any locations.", String(errorMessage));
             throw new Error(errorMessage);
         }
     }
