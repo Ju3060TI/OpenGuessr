@@ -210,7 +210,8 @@ export async function createMultiplayerInstance() {
                     // Wait result screen continue text in lobbies with others
                     const continueTimeout = get(socket)?.storage?.players?.filter((p) => !p.disconnected).length > 1 ? (get(socket)?.storage?.tournamentRoom ? 10_000 : 5_000) : 0;
                     continueText.set(`Wait ${continueTimeout / 1000}s...`);
-                    setTimeout(() => continueText.set("Continue"), continueTimeout);
+                    clearTimeout(continueTimeoutId);
+                    continueTimeoutId = setTimeout(() => continueText.set("Continue"), continueTimeout);
 
                     // Set location & bounds directly, since players joining during the result screen receive this before the location re-generation
                     currentLocationLatitude.set(storage?.location?.[0]);
@@ -376,6 +377,7 @@ export function leaveMultiplayer(destroy = true) {
     }
 
     // Clear running countdown
+    clearTimeout(continueTimeoutId);
     multiplayerTimer?.stopTimer();
     multiplayerTimerTimestamp = null;
     clearInterval(countdownInterval);
@@ -528,6 +530,7 @@ function determineWinner(array) {
 }
 
 let countdownInterval;
+let continueTimeoutId;
 
 // This starts the round visually with a countdown
 async function multiplayerOverlayCountdown() {
@@ -557,6 +560,7 @@ async function startMultiplayerTimer(totalDuration, startTimestamp) {
     if (startTimestamp === multiplayerTimerTimestamp) return; // Timer already started for this round
     multiplayerTimerTimestamp = startTimestamp;
     const serverTimestamp = await getServerTimestamp();
+    if (startTimestamp !== multiplayerTimerTimestamp) return; // A newer timer (or leaving) replaced this call
     if (!get(socket)?.storage?.timerStart) return; // Round ended while fetching the server time
     const duration = Math.round(Math.max(0, totalDuration - ((serverTimestamp / 1000) - (startTimestamp / 1000))));
     multiplayerTimer = startTimer(duration);
