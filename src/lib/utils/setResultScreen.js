@@ -22,19 +22,21 @@ export async function enableResultScreen() {
     resultScreenEnabled.set(true);
 
     // Obtain contents
-    const distance = calculateDistances(get(guessLat), get(guessLon));
+    // (0, 0) is the default, meaning no pin was placed (Country Guessr never uses a pin)
+    const hasGuess = get(countryGuessr) || get(guessLat) !== 0 || get(guessLon) !== 0;
+    const distance = hasGuess ? calculateDistances(get(guessLat), get(guessLon)) : Infinity; // Infinity yields 0 XP
     lastDistance.set(distance);
-    motivationText.set(motivationalResultMessage(distance));
-    distanceText.set(get(countryGuessr) ? (checkIfGuessWasCorrect() ? "Correct!" : "Wrong!") : formatDistance(distance));
+    motivationText.set(hasGuess ? motivationalResultMessage(distance) : "No pin was placed.");
+    distanceText.set(get(countryGuessr) ? (checkIfGuessWasCorrect() ? "Correct!" : "Wrong!") : hasGuess ? formatDistance(distance) : "No guess");
 
     // Reset the map (without changing its size or resetting the user guess) before loading the result map
     resetMap(true);
 
     // Save round to log
-    saveRoundToLog(distance, [get(currentLocationLatitude), get(currentLocationLongitude), { heading: get(currentLocationHeading), pitch: get(currentLocationPitch), panoramaId: get(currentLocationPanoramaId) }]);
+    if (hasGuess) saveRoundToLog(distance, [get(currentLocationLatitude), get(currentLocationLongitude), { heading: get(currentLocationHeading), pitch: get(currentLocationPitch), panoramaId: get(currentLocationPanoramaId) }]);
 
     // Load result on the map
-    loadResultMap(get(guessLat), get(guessLon), get(currentLocationLatitude), get(currentLocationLongitude));
+    loadResultMap(get(guessLat), get(guessLon), get(currentLocationLatitude), get(currentLocationLongitude), hasGuess);
     playSound("confirm");
 
     // CTAs
